@@ -80,7 +80,7 @@ en:{home:'Home',products:'Products',technology:'Technology',contacts:'Contact',h
 };
 const keys=['catalog','folders','bags','booklets','envelopes','merch'];let lang='ru';try{const saved=localStorage.getItem('mbo_lang');if(dict[saved])lang=saved;}catch(e){}
 const root=document.documentElement,select=document.querySelector('#language'),theme=document.querySelector('#theme-toggle'),toggle=document.querySelector('#toggle');
-function apply(next){lang=dict[next]?next:'ru';root.lang=lang;select.value=lang;document.title=dict[lang].title;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[lang][key])el.textContent=dict[lang][key]});toggle.textContent=document.body.classList.contains('menu-open')?dict[lang].close:dict[lang].menu;toggle.setAttribute('aria-label',dict[lang].menu);try{localStorage.setItem('mbo_lang',lang);localStorage.setItem('mbo_lang_manual','1')}catch(e){}window.tirazhLang=lang;window.dispatchEvent(new CustomEvent('tirazh:language',{detail:{lang,dict:dict[lang],keys}})}
+function apply(next){lang=dict[next]?next:'ru';root.lang=lang;select.value=lang;document.title=dict[lang].title;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[lang][key])el.textContent=dict[lang][key]});toggle.textContent=document.body.classList.contains('menu-open')?dict[lang].close:dict[lang].menu;toggle.setAttribute('aria-label',dict[lang].menu);try{localStorage.setItem('mbo_lang',lang);localStorage.setItem('mbo_lang_manual','1')}catch(e){}window.tirazhLang=lang;window.dispatchEvent(new CustomEvent('tirazh:language',{detail:{lang,dict:dict[lang],keys}}))}
 select.addEventListener('change',()=>apply(select.value));
 let themeMode='light';try{themeMode=localStorage.getItem('tirazh_theme')||'light'}catch(e){}function setTheme(next){themeMode=next==='dark'?'dark':'light';root.dataset.theme=themeMode;theme.textContent=themeMode==='dark'?'☼':'◐';theme.setAttribute('aria-label',themeMode==='dark'?'Switch to light theme':'Switch to dark theme');theme.title=themeMode==='dark'?'Light theme':'Dark theme';try{localStorage.setItem('tirazh_theme',themeMode)}catch(e){}}theme.addEventListener('click',()=>setTheme(themeMode==='dark'?'light':'dark'));setTheme(themeMode);apply(lang);window.tirazhI18n=dict;
 })();
@@ -123,13 +123,7 @@ uniform vec2 res;uniform float time;uniform vec2 trail[6];uniform float seed;
 uniform vec2 impulse;
 void main(){
 vec2 uv=gl_FragCoord.xy/res;float aspect=res.x/res.y;vec2 p=(uv-.5)*vec2(aspect,1.);
-float t=time*.16;vec2 q=p;float wake=0.;float speed=min(length(impulse),1.);
-for(int i=0;i<6;i++){
-vec2 k=(trail[i]-.5)*vec2(aspect,1.);vec2 d=p-k;float rr=dot(d,d);float fall=exp(-rr*24.);float w=1.-float(i)*.13;
-q+=vec2(-d.y,d.x)*fall*w*(.32+min(length(impulse),1.)*.65)*sin(t*2.-float(i)*.7);
-q+=normalize(d+vec2(.0001))*sin(sqrt(rr)*37.-t*5.+float(i)*.8)*fall*.009*w;
-q+=vec2(-d.y,d.x)*sin(d.x*29.+d.y*23.-t*3.+float(i))*fall*w*.12*speed;wake+=fall*w*(.13+.09*speed);
-}
+float t=time*.16;vec2 q=p;float wake=0.;float speed=0.;
 float x=q.x+ .12*sin(q.y*5.+t+seed)+.035*sin(q.y*14.-t*1.3);
 float y=q.y+.08*sin(q.x*6.-t*.8+seed);
 float phase=x*19.+sin(y*9.+t)*2.1+sin(y*21.-t*.7)*.5;
