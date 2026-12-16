@@ -95,6 +95,50 @@ html[data-theme="dark"] body.inside #stage{
   background-color:transparent!important;
 }
 html[data-theme="dark"] body.inside #detail{isolation:auto!important}
+
+/* Typography safety: preserve glyph ascenders/descenders and give multi-line
+   editorial headings a little breathing room at every viewport size. */
+.motion-mask{
+  overflow:visible!important;
+  padding-block:.2em!important;
+  margin-block:-.2em!important;
+}
+main section h1,
+main section h2{
+  line-height:1.06!important;
+  padding-block:.035em .09em;
+  max-width:100%;
+  overflow:visible!important;
+  text-wrap:pretty;
+}
+#technology,
+#contact{
+  padding-bottom:clamp(64px,9svh,112px)!important;
+}
+#technology h2,
+#contact h2{
+  font-size:clamp(46px,10.5vw,154px)!important;
+  line-height:1.04!important;
+  letter-spacing:-.065em!important;
+  max-width:100%;
+  overflow-wrap:normal;
+}
+#contact h2{ text-wrap:balance; }
+@media(max-width:600px){
+  #technology,#contact{
+    padding-top:clamp(100px,16svh,145px)!important;
+    padding-bottom:clamp(72px,11svh,104px)!important;
+  }
+  #technology h2,#contact h2{
+    font-size:clamp(40px,11.8vw,68px)!important;
+    line-height:1.08!important;
+    letter-spacing:-.06em!important;
+  }
+}
+@media(max-height:650px) and (min-width:601px){
+  #technology h2,#contact h2{font-size:clamp(42px,8.5vw,112px)!important}
+  #technology,#contact{padding-bottom:54px!important}
+}
 </style><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script></head><body><div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{
  const root=document.getElementById('mbo-boot');if(!root)return;
  const translations={en:'Loading',ru:'Загрузка',ky:'Жүктөлүүдө',uk:'Завантаження',es:'Cargando',de:'Laden',fr:'Chargement',pt:'Carregando',zh:'加载中'};
